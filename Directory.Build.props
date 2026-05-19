@@ -1,0 +1,60 @@
+<Project>
+  <PropertyGroup>
+    <Copyright>Copyright © 2025-$([System.DateTime]::Now.Year) Aaron Stannard</Copyright>
+    <Authors>Aaron Stannard</Authors>
+    <Product>Termina</Product>
+    <Description>Reactive terminal UI (TUI) framework for .NET with custom ANSI rendering, MVVM architecture, source-generated reactive properties, and ASP.NET Core-style routing.</Description>
+    <Tags>tui;terminal;console;ansi;reactive;mvvm;cli</Tags>
+    <NoWarn>$(NoWarn);CS1591;CS0169;CS0414</NoWarn>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <VersionPrefix>0.9.0</VersionPrefix>
+    <PackageReleaseNotes>**New Features**:
+- **SelectionListNode pre-selection via `WithHighlightedIndex()`** ([#213](https://github.com/Aaronontheweb/termina/pull/213))
+  - New fluent method `WithHighlightedIndex(int index)` allows callers to pre-select a highlighted item in `SelectionListNode` by index at construction time
+
+- **SelectionListNode full-height mode via `WithFillHeight()`** ([#210](https://github.com/Aaronontheweb/termina/pull/210))
+  - New fluent method `WithFillHeight()` makes `SelectionListNode` expand to fill all available vertical space
+
+**Bug Fixes**:
+- **Fixed navigation data race that crashed pages on ARM64** ([#212](https://github.com/Aaronontheweb/termina/pull/212))
+- **Fixed garbled output when the terminal does not start in UTF-8** ([#204](https://github.com/Aaronontheweb/termina/issues/204))
+
+**Security**:
+- **Fixed CVE-2026-40894: pinned OpenTelemetry.Api to 1.15.3** ([#209](https://github.com/Aaronontheweb/termina/pull/209))
+
+---</PackageReleaseNotes>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- Target framework versions -->
+    <NetStandardLibVersion>netstandard2.0</NetStandardLibVersion>
+    <NetLibVersion>net10.0</NetLibVersion>
+    <NetCoreTestVersion>net10.0</NetCoreTestVersion>
+  </PropertyGroup>
+  <!-- GitHub SourceLink -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+  </ItemGroup>
+  <!-- NuGet package content -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)\assets\termina-icon.png" Pack="true" PackagePath="\" />
+    <None Include="$(MSBuildThisFileDirectory)\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <!-- NuGet .nupkg options -->
+  <PropertyGroup>
+    <PackageTags>tui;terminal;console;ansi;reactive;mvvm;cli;dotnet</PackageTags>
+    <PackageProjectUrl>https://aaronstannard.com/termina/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Aaronontheweb/termina</RepositoryUrl>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageIcon>termina-icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <!-- Embed source files that are not tracked by the source control manager in the PDB -->
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <!-- Build symbol package (.snupkg) to distribute the PDB containing Source Link -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+</Project>
